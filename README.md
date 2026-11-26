@@ -4,7 +4,7 @@
 >
 > A plaintext `.env` is trivially picked up by automated agents, file scanners, or accidental uploads. `obscure-env` encrypts `.env` on disk and disguises it as a harmless file (a PNG image, a system log, or a binary blob), then decrypts it in memory at Node.js startup and injects it into `process.env` — zero plaintext on disk, zero changes to your application code.
 
-> English | [中文](README.md)
+> English | [中文](README_zh.md)
 
 ---
 
