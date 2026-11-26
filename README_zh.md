@@ -1,8 +1,10 @@
-# Obscure-Env 🛡️
+# obscure-env 🛡️
 
 > **防範 AI Agent 與自動化掃描器的環境變數加密與偽裝載入器**
 >
 > 明文 `.env` 極易被自動化 Agent 掃描、讀取或誤傳至外部。`obscure-env` 在硬碟上將 `.env` 加密並偽裝成無害檔案（PNG 圖片、系統日誌或二進位檔），並在 Node.js 啟動的瞬間於記憶體內解密注入 `process.env` —— 零明文存檔、零程式碼侵入。
+
+中文 | [English](README.md)
 
 ---
 
@@ -38,11 +40,13 @@ npx obscure-env --secret "my-custom-key" --format png
 | 偽裝格式 (`--format`) | 輸出檔案 | 外觀與特性 |
 | :--- | :--- | :--- |
 | **`png`** (預設) | `verify.png` | 真實 PNG 圖片規格，圖片檢視器可開啟，資料附於 `IEND` 區段後 |
-| **`log`** | `verify.log` | 偽裝成幾十行 `#` 開頭的系統十六進位日誌 |
+| **`log`** | `verify.txt` | 偽裝成幾十行 `#` 開頭的系統十六進位日誌 |
 | **`bin`** | `vault.bin` | 隨機二進位點陣資料 |
 | **`plain`** | `verify.txt` | 原始 CLI 相容 JSON 格式（無外殼） |
 
 > **格式一律依「內容」辨識，不看副檔名。** 同一個檔名在不同情況下可能是不同格式 —— 例如舊版的 `log` 格式寫在 `verify.txt`，但它其實是偽裝檔而不是純密文；`verify.txt` 也可能是純 JSON。載入器與所有工具都以內容為準，因此改名或混用都不會出錯。
+>
+> 檔名差異：CLI 沿用舊名稱，`log` 格式寫在 `verify.txt`；而 library API（`sealEnv()`）與 VS Code 擴充套件寫在 `verify.log`。兩者都依內容辨識，因此任一檔名都能正常載入。
 >
 > 掃描目錄找保管檔時的候選檔名依序為：`verify.png`、`verify.log`、`vault.bin`、`verify.txt`、`.env.vault`。
 
